@@ -1,102 +1,29 @@
 
-const BASE_PATH = (() => {
-    if (window.location.hostname.endsWith("github.io")) {
-        const pathParts = window.location.pathname.split("/").filter(Boolean);
-
-        if (pathParts.length && !pathParts[0].includes(".")) {
-            return "/" + pathParts[0];
-        }
-    }
-
-    return "";
-})();
-
-function resolvePath(path) {
-    if (!path) return path;
-
-    path = path.trim();
-
-    if (
-        /^(https?:)?\/\//i.test(path) ||
-        /^(data:|blob:|mailto:|tel:|javascript:|#)/i.test(path)
-    ) {
-        return path;
-    }
-
-    if (path.startsWith("/")) {
-        return BASE_PATH + path;
-    }
-
-    return path;
-}
-
-function fixCssUrls(css) {
-    return css.replace(
-        /url\(\s*(['"]?)(\/(?!\/)[^'")]+)\1\s*\)/gi,
-        function (match, quote, path) {
-            return "url(" + quote + resolvePath(path) + quote + ")";
-        }
-    );
-}
-
-function fixAssetPaths(container) {
-
-    container.querySelectorAll(
-        "img[src], source[src], video[src], audio[src], iframe[src], script[src], link[href], a[href], object[data]"
-    ).forEach(element => {
-
-        const attributes = ["src", "href", "data"];
-
-        attributes.forEach(attribute => {
-
-            if (!element.hasAttribute(attribute)) return;
-
-            const value = element.getAttribute(attribute);
-
-            if (value && value.startsWith("/") && !value.startsWith("//")) {
-                element.setAttribute(attribute, resolvePath(value));
-            }
-
-        });
-
-    });
-
-    container.querySelectorAll("[srcset]").forEach(element => {
-
-        const srcset = element.getAttribute("srcset");
-
-        if (srcset) {
-            element.setAttribute(
-                "srcset",
-                srcset.replace(
-                    /(^|,\s*)(\/(?!\/)[^\s,]+)/g,
-                    (match, separator, path) => separator + resolvePath(path)
-                )
-            );
-        }
-
-    });
-
-    container.querySelectorAll("[style]").forEach(element => {
-        element.setAttribute(
-            "style",
-            fixCssUrls(element.getAttribute("style"))
-        );
-    });
-
-    container.querySelectorAll("style").forEach(element => {
-        element.textContent = fixCssUrls(element.textContent);
-    });
-}
-
 document.addEventListener("DOMContentLoaded", async function () {
+
+    const BASE_PATH = (() => {
+        if (window.location.hostname.endsWith("github.io")) {
+            const pathParts = window.location.pathname.split("/").filter(Boolean);
+            return pathParts.length ? "/" + pathParts[0] : "";
+        }
+
+        return "";
+    })();
+
+    function resolvePath(path) {
+
+        if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("#")) {
+            return path;
+        }
+
+        return BASE_PATH + "/" + path.replace(/^\/+/, "");
+    }
 
     const components = document.querySelectorAll("[data-include]");
 
     async function loadHTML(element) {
 
-        const originalFile = element.getAttribute("data-include");
-        const file = resolvePath(originalFile);
+        const file = resolvePath(element.getAttribute("data-include"));
 
         try {
 
@@ -108,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const html = await response.text();
 
-            if (originalFile.endsWith("/css.html")) {
+            if (file.endsWith("/css.html")) {
 
                 const doc = new DOMParser().parseFromString(html, "text/html");
 
@@ -121,7 +48,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                     if (asset.tagName === "LINK") {
 
                         const link = document.createElement("link");
-
                         link.rel = "stylesheet";
                         link.href = resolvePath(asset.getAttribute("href"));
 
@@ -139,17 +65,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                     } else {
 
-                        const style = document.createElement("style");
-
-                        style.textContent = fixCssUrls(asset.textContent);
-
+                        const style = asset.cloneNode(true);
                         document.head.appendChild(style);
 
                     }
 
                 }
 
-            } else if (originalFile.endsWith("/script.html")) {
+            } else if (file.endsWith("/script.html")) {
 
                 const doc = new DOMParser().parseFromString(html, "text/html");
                 const scripts = doc.querySelectorAll("script");
@@ -191,16 +114,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 element.innerHTML = html;
 
-                fixAssetPaths(element);
-
             }
 
-            console.log("Loaded:", originalFile);
+            console.log("Loaded:", file);
 
         } catch (error) {
 
-            console.error("Include Error:", originalFile, error);
-
+            console.error("Include Error:", file, error);
             throw error;
 
         }
@@ -231,8 +151,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         await Promise.all(htmlComponents.map(loadHTML));
-
-        fixAssetPaths(document);
 
         if (jsComponent) {
             await loadHTML(jsComponent);
