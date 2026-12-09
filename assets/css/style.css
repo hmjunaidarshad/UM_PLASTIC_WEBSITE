@@ -519,27 +519,27 @@ textarea.form-control {
 }
 
 .hero-slider-item.hero-bg-1 {
-    background-image: url(/assets/images/hero-bg/bg-1.jpg)
+    background-image: url(../images/hero-bg/bg-1.jpg)
 }
 
 .hero-slider-item.hero-bg-2 {
-    background-image: url(/assets/images/hero-bg/bg-2.jpg)
+    background-image: url(../images/hero-bg/bg-2.jpg)
 }
 
 .hero-slider-item.hero-bg-3 {
-    background-image: url(/assets/images/hero-bg/bg-3.jpg)
+    background-image: url(../images/hero-bg/bg-3.jpg)
 }
 
 .hero-slider-item.hero-bg-4 {
-    background-image: url(/assets/images/hero-bg/bg-4.jpg)
+    background-image: url(../images/hero-bg/bg-4.jpg)
 }
 
 .hero-slider-item.hero-bg-5 {
-    background-image: url(/assets/images/hero-bg/bg-5.jpg)
+    background-image: url(../images/hero-bg/bg-5.jpg)
 }
 
 .hero-slider-item.hero-bg-6 {
-    background-image: url(/assets/images/hero-bg/bg-6.jpg)
+    background-image: url(../images/hero-bg/bg-6.jpg)
 }
 
 .hero-slider-item .hero-slider-content {
@@ -562,7 +562,7 @@ textarea.form-control {
 }
 
 .banner-area {
-    background-image: url(/assets/images/From-Raw-Material-to-Excellence.png);
+    background-image: url(../images/From-Raw-Material-to-Excellence.png);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -761,7 +761,7 @@ textarea.form-control {
 }
 
 .services-area {
-    background-image: url(/assets/images/services-bg.jpg);
+    background-image: url(../images/services-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -966,7 +966,7 @@ textarea.form-control {
 }
 
 .services-bg {
-    background-image: url(/assets/images/services-bg.jpg);
+    background-image: url(../images/services-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1033,7 +1033,7 @@ textarea.form-control {
 }
 
 .video-bg {
-    background-image: url(/assets/images/video-bg.jpg);
+    background-image: url(../images/video-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1312,7 +1312,7 @@ textarea.form-control {
 }
 
 .counter-area {
-    background-image: url(/assets/images/counter-bg.jpg);
+    background-image: url(../images/counter-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1359,7 +1359,7 @@ textarea.form-control {
 }
 
 .join-our-team-area {
-    background-image: url(/assets/images/join-bg.jpg);
+    background-image: url(../images/join-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1417,7 +1417,7 @@ textarea.form-control {
 }
 
 .testimonial-area {
-    background-image: url(/assets/images/bg-shape.png);
+    background-image: url(../images/bg-shape.png);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -1472,7 +1472,7 @@ textarea.form-control {
 }
 
 .testimonial-bg {
-    background-image: url(/assets/images/testimonial-bg.png);
+    background-image: url(../images/testimonial-bg.png);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1631,7 +1631,7 @@ textarea.form-control {
 }
 
 .get-quote-area {
-    background-image: url(/assets/images/service-page-bg-2.jpeg);
+    background-image: url(../images/service-page-bg-2.jpeg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1887,7 +1887,7 @@ textarea.form-control {
 }
 
 .footer-area {
-    background-image: url(/assets/images/footer-bg.jpg);
+    background-image: url(../images/footer-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -2072,7 +2072,7 @@ textarea.form-control {
 }
 
 .team-bg {
-    background-image: url(/assets/images/team/team-shape.jpg);
+    background-image: url(../images/team/team-shape.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -2499,43 +2499,43 @@ textarea.form-control {
 }
 
 .page-title-area.bg-1 {
-    background-image: url(/assets/images/service-banner.jpeg)
+    background-image: url(../images/service-banner.jpeg)
 }
 
 .page-title-area.bg-2 {
-    background-image: url(/assets/images/page-bg-2.jpg)
+    background-image: url(../images/page-bg-2.jpg)
 }
 
 .page-title-area.bg-3 {
-    background-image: url(/assets/images/service-banner.jpeg)
+    background-image: url(../images/service-banner.jpeg)
 }
 
 .page-title-area.bg-4 {
-    background-image: url(/assets/images/page-bg-4.jpg)
+    background-image: url(../images/page-bg-4.jpg)
 }
 
 .page-title-area.bg-5 {
-    background-image: url(/assets/images/term-banner.jpeg)
+    background-image: url(../images/term-banner.jpeg)
 }
 
 .page-title-area.bg-6 {
-    background-image: url(/assets/images/team-banner.jpeg)
+    background-image: url(../images/team-banner.jpeg)
 }
 
 .page-title-area.bg-7 {
-    background-image: url(/assets/images/contact-banner.jpeg)
+    background-image: url(../images/contact-banner.jpeg)
 }
 
 .page-title-area.bg-8 {
-    background-image: url(/assets/images/page-bg-8.jpg)
+    background-image: url(../images/page-bg-8.jpg)
 }
 
 .page-title-area.bg-9 {
-    background-image: url(/assets/images/page-bg-9.jpg)
+    background-image: url(../images/page-bg-9.jpg)
 }
 
 .page-title-area.bg-10 {
-    background-image: url(/assets/images/page-bg-10.jpg)
+    background-image: url(../images/page-bg-10.jpg)
 }
 
 .page-title-area .page-title-content {
@@ -4341,7 +4341,7 @@ textarea.form-control {
 }
 
 .contact-img {
-    background-image: url(/assets/images/contact-img.jpg);
+    background-image: url(../images/contact-img.jpg);
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -4349,7 +4349,7 @@ textarea.form-control {
 }
 
 .contact-info-area {
-    background-image: url(/assets/images/contact-info-bg.jpg);
+    background-image: url(../images/contact-info-bg.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -4816,7 +4816,7 @@ textarea.form-control {
 }
 
 .team-details-area .team-img-bg {
-    background-image: url(/assets/images/team-1.jpg);
+    background-image: url(../images/team-1.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
