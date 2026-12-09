@@ -701,8 +701,8 @@ textarea.form-control {
 .about-img .year {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
+    left: 150px;
+    width: 50%;
     height: 100%;
     justify-content: center;
     align-items: center;
@@ -712,8 +712,8 @@ textarea.form-control {
 .about-img .year-shape {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
+    left: 75px;
+    width: 75%;
     height: 100%;
     justify-content: center;
     align-items: center;
@@ -1378,7 +1378,7 @@ textarea.form-control {
 }
 
 .join-our-team-content {
-    background-color: rgb(21, 172, 186,0.9);
+    background-color: rgb(21, 172, 186, 0.9);
     padding: 100px;
     display: inline-block;
     max-width: 750px;
@@ -1631,7 +1631,7 @@ textarea.form-control {
 }
 
 .get-quote-area {
-    background-image: url(/assets/images/get-quote-bg.jpg);
+    background-image: url(/assets/images/service-page-bg-2.jpeg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1655,7 +1655,7 @@ textarea.form-control {
 .get-quote-from {
     max-width: 700px;
     margin-left: auto;
-    background-color: rgb(21, 172, 186,0.9);
+    background-color: rgb(21, 172, 186, 0.5);
     padding: 100px;
     margin: auto
 }
@@ -2494,48 +2494,48 @@ textarea.form-control {
     width: 100%;
     height: 100%;
     background-color: #000;
-    opacity: .8;
+    opacity: .5;
     z-index: -1
 }
 
 .page-title-area.bg-1 {
-    background-image: url(/assets/images/page-bg/page-bg-1.jpg)
+    background-image: url(/assets/images/service-banner.jpeg)
 }
 
 .page-title-area.bg-2 {
-    background-image: url(/assets/images/page-bg/page-bg-2.jpg)
+    background-image: url(/assets/images/page-bg-2.jpg)
 }
 
 .page-title-area.bg-3 {
-    background-image: url(/assets/images/page-bg/page-bg-3.jpg)
+    background-image: url(/assets/images/page-bg-3.jpg)
 }
 
 .page-title-area.bg-4 {
-    background-image: url(/assets/images/page-bg/page-bg-4.jpg)
+    background-image: url(/assets/images/page-bg-4.jpg)
 }
 
 .page-title-area.bg-5 {
-    background-image: url(/assets/images/page-bg/page-bg-5.jpg)
+    background-image: url(/assets/images/page-bg-5.jpg)
 }
 
 .page-title-area.bg-6 {
-    background-image: url(/assets/images/page-bg/page-bg-6.jpg)
+    background-image: url(/assets/images/page-bg-6.jpg)
 }
 
 .page-title-area.bg-7 {
-    background-image: url(/assets/images/page-bg/page-bg-7.jpg)
+    background-image: url(/assets/images/page-bg-7.jpg)
 }
 
 .page-title-area.bg-8 {
-    background-image: url(/assets/images/page-bg/page-bg-8.jpg)
+    background-image: url(/assets/images/page-bg-8.jpg)
 }
 
 .page-title-area.bg-9 {
-    background-image: url(/assets/images/page-bg/page-bg-9.jpg)
+    background-image: url(/assets/images/page-bg-9.jpg)
 }
 
 .page-title-area.bg-10 {
-    background-image: url(/assets/images/page-bg/page-bg-10.jpg)
+    background-image: url(/assets/images/page-bg-10.jpg)
 }
 
 .page-title-area .page-title-content {
