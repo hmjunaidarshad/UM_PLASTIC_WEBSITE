@@ -29,7 +29,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                         const link = document.createElement("link");
                         link.rel = "stylesheet";
-                        link.href = asset.getAttribute("href");
+                        link.href = new URL(
+                            asset.getAttribute("href"),
+                            document.baseURI
+                        ).href;
 
                         await new Promise((resolve, reject) => {
                             link.onload = resolve;
