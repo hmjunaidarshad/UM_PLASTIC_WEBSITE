@@ -586,7 +586,7 @@
 
     .banner-area .border-text {
         color: rgba(0, 0, 0, 0.16);
-        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.498);
+        -webkit-text-stroke: 1px rgb(255, 255, 255);
         user-select: none;
         font-size: 280px;
         position: absolute;
@@ -2503,7 +2503,7 @@
     }
 
     .page-title-area.bg-2 {
-        background-image: url(../images/page-bg-2.jpg)
+        background-image: url(../images/product-detail-banner.png)
     }
 
     .page-title-area.bg-3 {
@@ -2531,7 +2531,7 @@
     }
 
     .page-title-area.bg-9 {
-        background-image: url(../images/page-bg-9.jpg)
+        background-image: url(../images/product-banner.png)
     }
 
     .page-title-area.bg-10 {
