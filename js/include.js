@@ -2,112 +2,163 @@
 document.addEventListener("DOMContentLoaded", async function () {
 
     const BASE_PATH = (() => {
-        if (window.location.hostname.endsWith("github.io")) {
-            const pathParts = window.location.pathname.split("/").filter(Boolean);
-            return pathParts.length ? "/" + pathParts[0] : "";
+        const hostname = window.location.hostname;
+        const pathname = window.location.pathname;
+
+        if (hostname.endsWith("github.io")) {
+            const parts = pathname.split("/").filter(Boolean);
+            return parts.length ? "/" + parts[0] : "";
+        }
+
+        const isLocal = [
+            "localhost",
+            "127.0.0.1"
+        ].includes(hostname) || hostname.endsWith(".local");
+
+        if (isLocal) {
+            return "";
         }
 
         return "";
     })();
 
-    function resolvePath(path) {
+    const loadedAssets = new Set();
 
-        if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("#")) {
+    function resolvePath(path, base = BASE_PATH) {
+
+        if (!path) return "";
+
+        if (
+            /^(https?:)?\/\//i.test(path) ||
+            /^(data:|blob:|#|mailto:|tel:)/i.test(path)
+        ) {
             return path;
         }
 
-        return BASE_PATH + "/" + path.replace(/^\/+/, "");
+        return base + "/" + path.replace(/^\/+/, "");
     }
 
-    const components = document.querySelectorAll("[data-include]");
+    function getAssetUrl(path) {
+        return new URL(resolvePath(path), window.location.origin).href;
+    }
+
+    function loadCSS(asset) {
+
+        if (asset.tagName === "STYLE") {
+            document.head.appendChild(asset.cloneNode(true));
+            return Promise.resolve();
+        }
+
+        const href = getAssetUrl(asset.getAttribute("href"));
+
+        if (loadedAssets.has(href)) {
+            return Promise.resolve();
+        }
+
+        loadedAssets.add(href);
+
+        return new Promise((resolve, reject) => {
+
+            const link = document.createElement("link");
+
+            link.rel = "stylesheet";
+            link.href = href;
+
+            link.onload = resolve;
+
+            link.onerror = () => {
+                loadedAssets.delete(href);
+                reject(new Error("CSS failed: " + href));
+            };
+
+            document.head.appendChild(link);
+
+        });
+
+    }
+
+    function loadScript(oldScript) {
+
+        const script = document.createElement("script");
+
+        Array.from(oldScript.attributes).forEach(attribute => {
+            script.setAttribute(attribute.name, attribute.value);
+        });
+
+        if (oldScript.src) {
+
+            const src = getAssetUrl(oldScript.getAttribute("src"));
+
+            if (loadedAssets.has(src)) {
+                return Promise.resolve();
+            }
+
+            loadedAssets.add(src);
+
+            script.src = src;
+
+            return new Promise((resolve, reject) => {
+
+                script.onload = resolve;
+
+                script.onerror = () => {
+                    loadedAssets.delete(src);
+                    reject(new Error("JS failed: " + src));
+                };
+
+                document.body.appendChild(script);
+
+            });
+
+        }
+
+        script.textContent = oldScript.textContent;
+        document.body.appendChild(script);
+
+        return Promise.resolve();
+
+    }
 
     async function loadHTML(element) {
 
-        const file = resolvePath(element.getAttribute("data-include"));
+        const file = resolvePath(
+            element.getAttribute("data-include")
+        );
 
         try {
 
             const response = await fetch(file);
 
             if (!response.ok) {
-                throw new Error("Component not found: " + file);
+                throw new Error(
+                    `Component not found (${response.status}): ${file}`
+                );
             }
 
             const html = await response.text();
 
             if (file.endsWith("/css.html")) {
 
-                const doc = new DOMParser().parseFromString(html, "text/html");
+                const doc = new DOMParser().parseFromString(
+                    html,
+                    "text/html"
+                );
 
-                const assets = [
-                    ...doc.querySelectorAll('link[rel="stylesheet"], style')
-                ];
-
-                for (const asset of assets) {
-
-                    if (asset.tagName === "LINK") {
-
-                        const link = document.createElement("link");
-                        link.rel = "stylesheet";
-                        link.href = resolvePath(asset.getAttribute("href"));
-
-                        await new Promise((resolve, reject) => {
-
-                            link.onload = resolve;
-
-                            link.onerror = () => reject(
-                                new Error("CSS failed: " + link.href)
-                            );
-
-                            document.head.appendChild(link);
-
-                        });
-
-                    } else {
-
-                        const style = asset.cloneNode(true);
-                        document.head.appendChild(style);
-
-                    }
-
+                for (const asset of doc.querySelectorAll(
+                    'link[rel="stylesheet"], style'
+                )) {
+                    await loadCSS(asset);
                 }
 
             } else if (file.endsWith("/script.html")) {
 
-                const doc = new DOMParser().parseFromString(html, "text/html");
-                const scripts = doc.querySelectorAll("script");
+                const doc = new DOMParser().parseFromString(
+                    html,
+                    "text/html"
+                );
 
-                for (const oldScript of scripts) {
-
-                    const script = document.createElement("script");
-
-                    Array.from(oldScript.attributes).forEach(attribute => {
-                        script.setAttribute(attribute.name, attribute.value);
-                    });
-
-                    if (oldScript.src) {
-
-                        script.src = resolvePath(oldScript.getAttribute("src"));
-
-                        await new Promise((resolve, reject) => {
-
-                            script.onload = resolve;
-
-                            script.onerror = () => reject(
-                                new Error("JS failed: " + script.src)
-                            );
-
-                            document.body.appendChild(script);
-
-                        });
-
-                    } else {
-
-                        script.textContent = oldScript.textContent;
-                        document.body.appendChild(script);
-
-                    }
-
+                for (const script of doc.querySelectorAll("script")) {
+                    await loadScript(script);
                 }
 
             } else {
@@ -127,7 +178,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
-    const htmlComponents = Array.from(components).filter(element => {
+    const components = Array.from(
+        document.querySelectorAll("[data-include]")
+    );
+
+    const cssComponent = components.find(element =>
+        element.getAttribute("data-include").endsWith("/css.html")
+    );
+
+    const jsComponent = components.find(element =>
+        element.getAttribute("data-include").endsWith("/script.html")
+    );
+
+    const htmlComponents = components.filter(element => {
 
         const file = element.getAttribute("data-include");
 
@@ -136,13 +199,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
-    const cssComponent = Array.from(components).find(element =>
-        element.getAttribute("data-include").endsWith("/css.html")
-    );
-
-    const jsComponent = Array.from(components).find(element =>
-        element.getAttribute("data-include").endsWith("/script.html")
-    );
+    const preloader = document.querySelector(".preloader");
 
     try {
 
@@ -150,23 +207,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             await loadHTML(cssComponent);
         }
 
-        await Promise.all(htmlComponents.map(loadHTML));
+        await Promise.all(
+            htmlComponents.map(loadHTML)
+        );
 
         if (jsComponent) {
             await loadHTML(jsComponent);
         }
 
-        document.dispatchEvent(new Event("componentsLoaded"));
+        document.dispatchEvent(
+            new Event("componentsLoaded")
+        );
 
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        const preloader = document.querySelector(".preloader");
-
-        if (preloader) {
-            preloader.classList.add("preloader-deactivate");
-        }
-
-        document.documentElement.classList.remove("components-loading");
+        document.documentElement.classList.remove(
+            "components-loading"
+        );
 
         console.log("All components initialized successfully");
 
@@ -174,9 +229,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         console.error("Page initialization failed:", error);
 
-        document.documentElement.classList.remove("components-loading");
+        document.documentElement.classList.remove(
+            "components-loading"
+        );
 
-        const preloader = document.querySelector(".preloader");
+    } finally {
 
         if (preloader) {
             preloader.classList.add("preloader-deactivate");
@@ -186,15 +243,25 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 });
 
+
 document.addEventListener("componentsLoaded", function () {
 
-    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    const currentPath = window.location.pathname
+        .replace(/\/+$/, "") || "/";
 
-    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+    document.querySelectorAll(
+        ".navbar-nav .nav-link"
+    ).forEach(link => {
 
-        const linkPath = new URL(link.href).pathname.replace(/\/+$/, '') || '/';
+        const linkPath = new URL(
+            link.href,
+            window.location.origin
+        ).pathname.replace(/\/+$/, "") || "/";
 
-        link.classList.toggle('active', currentPath === linkPath);
+        link.classList.toggle(
+            "active",
+            currentPath === linkPath
+        );
 
     });
 
