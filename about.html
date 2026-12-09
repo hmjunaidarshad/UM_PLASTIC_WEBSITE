@@ -5,29 +5,63 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-	<title>UM Plastic | Plastic Manufacturing</title>
+	<title>UM Plastic | About Us</title>
+
+	<script>
+		document.documentElement.classList.add('components-loading');
+	</script>
+
+	<style>
+		html.components-loading body> :not(.preloader) {
+			visibility: hidden !important;
+		}
+
+		html.components-loading .preloader {
+			visibility: visible !important;
+			opacity: 1 !important;
+		}
+	</style>
 
 	<meta data-include="/components/css.html">
-
 </head>
 
 <body>
 
-	<div data-include="/components/common/page-loader.html"></div>
+	<div class="preloader">
+		<div class="lds-ripple">
+			<div class="pl-flip-1 pl-flip-2"></div>
+		</div>
+	</div>
 
 	<div data-include="/components/common/header.html"></div>
 
 	<main>
 
-
-
 		<!-- Start Page Title Area -->
-		<div data-include="/components/about/page-title.html"></div>
+		<div class="page-title-area bg-1">
+			<div class="container">
+				<div class="page-title-content">
+					<h2>About Us</h2>
+
+					<ul>
+						<li>
+							<a href="/index.html">Home</a>
+						</li>
+
+						<li class="active">About Us</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="page-bg-shape">
+				<img src="/assets/images/page-bg-shape.png" alt="Image">
+			</div>
+		</div>
 		<!-- End Page Title Area -->
 
-		<!-- Start About Area -->
+		<!-- Start About Intro Area -->
 		<div data-include="/components/about/about-intro.html"></div>
-		<!-- End About Area -->
+		<!-- End About Intro Area -->
 
 		<!-- Start About Area -->
 		<div data-include="/components/common/about.html"></div>
@@ -53,31 +87,27 @@
 		<div data-include="/components/common/join-team.html"></div>
 		<!-- End Join Team Area -->
 
-		<!-- Start testimonial Area -->
+		<!-- Start Testimonials Area -->
 		<div data-include="/components/common/testimonials.html"></div>
-		<!-- End testimonial Area -->
-
-		<!-- Start Latest News Area -->
-		<div data-include="/components/common/latest-news.html"></div>
-		<!-- End Latest News Area -->
+		<!-- End Testimonials Area -->
 
 		<!-- Start Footer Area -->
 		<div data-include="/components/common/footer.html"></div>
 		<!-- End Footer Area -->
 
-		<!-- Start Copy Right Area -->
+		<!-- Start Copyright Area -->
 		<div data-include="/components/common/copyright.html"></div>
-		<!-- End Copy Right Area -->
+		<!-- End Copyright Area -->
 
 		<!-- Start Go Top Area -->
 		<div data-include="/components/common/go-top.html"></div>
 		<!-- End Go Top Area -->
+
 	</main>
 
-		<div data-include="/components/script.html"></div>
+	<div data-include="/components/script.html"></div>
 
-		<script src="/js/include.js"></script>
-
+	<script src="/js/include.js"></script>
 
 </body>
 

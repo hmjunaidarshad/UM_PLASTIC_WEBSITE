@@ -8,17 +8,17 @@
                         <li>
                             <a href="tel:+108-095-3221">
                                 <i class="ri-phone-line"></i>
-                                +108-095-3221
+                                +92 335 0230917
                             </a>
                         </li>
                         <li>
                             <i class="ri-map-pin-line"></i>
-                            3 Edgar Buildings, George Street, England, BA1 2FJ
+                            Shafiq Mill Colony Block 22 Gulberg Town, Karachi, Pakistan
                         </li>
                         <li>
                             <a href="mailto:hello@idaly.com">
                                 <i class="ri-mail-line"></i>
-                                hello@idaly.com
+                                ubaidafzal.pk@gmail.com
                             </a>
                         </li>
                     </ul>
@@ -93,7 +93,7 @@
                         <ul class="navbar-nav m-auto">
 
                             <li class="nav-item">
-                                <a href="/" class="nav-link active">Home</a>
+                                <a href="/" class="nav-link {{ request()->is('/') ? 'active' : '' }}">Home</a>
                             </li>
 
                             <li class="nav-item">
@@ -121,7 +121,10 @@
                             </li>
 
                             <li class="nav-item">
-                                <a href="/privacy-policy.html" class="nav-link">Privacy Policy</a>
+                                <a href="/privacy_policy.html" class="nav-link">Privacy Policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/team.html" class="nav-link">Teams</a>
                             </li>
 
                         </ul>

@@ -7,13 +7,31 @@
 
 	<title>UM Plastic | Plastic Manufacturing</title>
 
-	<meta data-include="/components/css.html">
+	<script>
+		document.documentElement.classList.add('components-loading');
+	</script>
 
+	<style>
+		html.components-loading body> :not(.preloader) {
+			visibility: hidden !important;
+		}
+
+		html.components-loading .preloader {
+			visibility: visible !important;
+			opacity: 1 !important;
+		}
+	</style>
+
+	<meta data-include="/components/css.html">
 </head>
 
 <body>
 
-	<div data-include="/components/common/page-loader.html"></div>
+	<div class="preloader">
+		<div class="lds-ripple">
+			<div class="pl-flip-1 pl-flip-2"></div>
+		</div>
+	</div>
 
 	<div data-include="/components/common/header.html"></div>
 
@@ -22,17 +40,16 @@
 		<div data-include="/components/home/banner.html"></div>
 		<div data-include="/components/home/feature-services.html"></div>
 		<div data-include="/components/home/services.html"></div>
-		<div data-include="/components/home/partners.html"></div>
-		<div data-include="/components/home/about.html"></div>
+		<div data-include="/components/common/partners.html"></div>
+		<div data-include="/components/common/about.html"></div>
 		<div data-include="/components/common/counters.html"></div>
 		<div data-include="/components/common/why-choose-us.html"></div>
-		<div data-include="/components/home/latest-projects.html"></div>
+		<div data-include="/components/common/latest-projects.html"></div>
 		<div data-include="/components/home/certifications.html"></div>
 		<div data-include="/components/common/video.html"></div>
 		<div data-include="/components/common/testimonials.html"></div>
 		<div data-include="/components/home/products.html"></div>
 		<div data-include="/components/common/join-team.html"></div>
-		<div data-include="/components/common/latest-news.html"></div>
 
 	</main>
 

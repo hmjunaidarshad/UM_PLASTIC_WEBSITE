@@ -91,11 +91,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         } catch (error) {
             console.error("Include Error:", file, error);
+            throw error;
         }
     }
 
     const htmlComponents = Array.from(components).filter(element => {
         const file = element.getAttribute("data-include");
+
         return !file.endsWith("/css.html") &&
             !file.endsWith("/script.html");
     });
@@ -108,21 +110,63 @@ document.addEventListener("DOMContentLoaded", async function () {
         element.getAttribute("data-include").endsWith("/script.html")
     );
 
-    // Load CSS first
-    if (cssComponent) {
-        await loadHTML(cssComponent);
+    try {
+
+        // Load CSS first
+        if (cssComponent) {
+            await loadHTML(cssComponent);
+        }
+
+        // Load all HTML components
+        await Promise.all(htmlComponents.map(loadHTML));
+
+        // Load JavaScript libraries sequentially
+        if (jsComponent) {
+            await loadHTML(jsComponent);
+        }
+
+        // Initialize components event
+        document.dispatchEvent(new Event("componentsLoaded"));
+
+        // Hide preloader after 1 second
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        const preloader = document.querySelector(".preloader");
+
+        if (preloader) {
+            preloader.classList.add("preloader-deactivate");
+        }
+
+        document.documentElement.classList.remove("components-loading");
+
+        console.log("All components initialized successfully");
+
+    } catch (error) {
+
+        console.error("Page initialization failed:", error);
+
+        document.documentElement.classList.remove("components-loading");
+
+        const preloader = document.querySelector(".preloader");
+
+        if (preloader) {
+            preloader.classList.add("preloader-deactivate");
+        }
+
     }
 
-    // Load all HTML components
-    await Promise.all(htmlComponents.map(loadHTML));
+});
 
-    // Load JavaScript libraries sequentially
-    if (jsComponent) {
-        await loadHTML(jsComponent);
-    }
+document.addEventListener("componentsLoaded", function () {
 
-    document.dispatchEvent(new Event("componentsLoaded"));
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
-    console.log("All components initialized successfully");
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+
+        const linkPath = new URL(link.href).pathname.replace(/\/+$/, '') || '/';
+
+        link.classList.toggle('active', currentPath === linkPath);
+
+    });
 
 });

@@ -1417,7 +1417,7 @@ textarea.form-control {
 }
 
 .testimonial-area {
-    background-image: url(/assets/images/testimonial/bg-shape.png);
+    background-image: url(/assets/images/bg-shape.png);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -1472,7 +1472,7 @@ textarea.form-control {
 }
 
 .testimonial-bg {
-    background-image: url(/assets/images/testimonial/testimonial-bg.png);
+    background-image: url(/assets/images/testimonial-bg.png);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -2507,7 +2507,7 @@ textarea.form-control {
 }
 
 .page-title-area.bg-3 {
-    background-image: url(/assets/images/page-bg-3.jpg)
+    background-image: url(/assets/images/service-banner.jpeg)
 }
 
 .page-title-area.bg-4 {
@@ -2515,15 +2515,15 @@ textarea.form-control {
 }
 
 .page-title-area.bg-5 {
-    background-image: url(/assets/images/page-bg-5.jpg)
+    background-image: url(/assets/images/term-banner.jpeg)
 }
 
 .page-title-area.bg-6 {
-    background-image: url(/assets/images/page-bg-6.jpg)
+    background-image: url(/assets/images/team-banner.jpeg)
 }
 
 .page-title-area.bg-7 {
-    background-image: url(/assets/images/page-bg-7.jpg)
+    background-image: url(/assets/images/contact-banner.jpeg)
 }
 
 .page-title-area.bg-8 {
@@ -4816,7 +4816,7 @@ textarea.form-control {
 }
 
 .team-details-area .team-img-bg {
-    background-image: url(/assets/images/team/team-1.jpg);
+    background-image: url(/assets/images/team-1.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
