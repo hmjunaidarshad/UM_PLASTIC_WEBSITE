@@ -1,12 +1,32 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
+    const BASE_PATH = (() => {
+        if (window.location.hostname.endsWith("github.io")) {
+            const pathParts = window.location.pathname.split("/").filter(Boolean);
+            return pathParts.length ? "/" + pathParts[0] : "";
+        }
+
+        return "";
+    })();
+
+    function resolvePath(path) {
+
+        if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("#")) {
+            return path;
+        }
+
+        return BASE_PATH + "/" + path.replace(/^\/+/, "");
+    }
+
     const components = document.querySelectorAll("[data-include]");
 
     async function loadHTML(element) {
-        const file = element.getAttribute("data-include");
+
+        const file = resolvePath(element.getAttribute("data-include"));
 
         try {
+
             const response = await fetch(file);
 
             if (!response.ok) {
@@ -29,19 +49,25 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                         const link = document.createElement("link");
                         link.rel = "stylesheet";
-                        link.href = asset.getAttribute("href");
+                        link.href = resolvePath(asset.getAttribute("href"));
 
                         await new Promise((resolve, reject) => {
+
                             link.onload = resolve;
+
                             link.onerror = () => reject(
                                 new Error("CSS failed: " + link.href)
                             );
 
                             document.head.appendChild(link);
+
                         });
 
                     } else {
-                        document.head.appendChild(asset.cloneNode(true));
+
+                        const style = asset.cloneNode(true);
+                        document.head.appendChild(style);
+
                     }
 
                 }
@@ -61,15 +87,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                     if (oldScript.src) {
 
-                        script.src = oldScript.getAttribute("src");
+                        script.src = resolvePath(oldScript.getAttribute("src"));
 
                         await new Promise((resolve, reject) => {
+
                             script.onload = resolve;
+
                             script.onerror = () => reject(
                                 new Error("JS failed: " + script.src)
                             );
 
                             document.body.appendChild(script);
+
                         });
 
                     } else {
@@ -90,16 +119,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             console.log("Loaded:", file);
 
         } catch (error) {
+
             console.error("Include Error:", file, error);
             throw error;
+
         }
+
     }
 
     const htmlComponents = Array.from(components).filter(element => {
+
         const file = element.getAttribute("data-include");
 
         return !file.endsWith("/css.html") &&
             !file.endsWith("/script.html");
+
     });
 
     const cssComponent = Array.from(components).find(element =>
@@ -112,23 +146,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     try {
 
-        // Load CSS first
         if (cssComponent) {
             await loadHTML(cssComponent);
         }
 
-        // Load all HTML components
         await Promise.all(htmlComponents.map(loadHTML));
 
-        // Load JavaScript libraries sequentially
         if (jsComponent) {
             await loadHTML(jsComponent);
         }
 
-        // Initialize components event
         document.dispatchEvent(new Event("componentsLoaded"));
 
-        // Hide preloader after 1 second
         await new Promise(resolve => setTimeout(resolve, 1000));
 
         const preloader = document.querySelector(".preloader");
