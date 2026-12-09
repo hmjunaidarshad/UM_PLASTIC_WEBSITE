@@ -1033,7 +1033,7 @@
     }
 
     .video-bg {
-        background-image: url(/assets/images/video-bg.jpg);
+        /* background-image: url(/assets/images/video-bg.jpg); */
         background-position: center center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -1417,7 +1417,7 @@
     }
 
     .testimonial-area {
-        background-image: url(/assets/images/bg-shape.png);
+        /* background-image: url(/assets/images/bg-shape.png); */
         background-position: center center;
         background-repeat: no-repeat;
         background-size: contain;

@@ -496,7 +496,9 @@
 
 	// Preloader
 	function deactivatePreloader() {
-		$('.preloader').addClass('preloader-deactivate');
+		setTimeout(function () {
+			$('.preloader').addClass('preloader-deactivate');
+		}, 1500);
 	}
 
 	if (document.readyState === 'complete') {

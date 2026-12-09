@@ -233,13 +233,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             "components-loading"
         );
 
-    } finally {
-
-        if (preloader) {
-            preloader.classList.add("preloader-deactivate");
-        }
-
-    }
+    } 
 
 });
 
